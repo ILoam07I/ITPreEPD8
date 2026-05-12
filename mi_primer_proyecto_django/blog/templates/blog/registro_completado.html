@@ -1,0 +1,9 @@
+{% extends "blog/base.html" %}
+{% block titulo %}¡Bienvenido/a!{% endblock %}
+{% block contenido %}
+<h1>¡Hola {{ nueva_cuenta.first_name }}!</h1>
+<p>
+    Tu cuenta ha sido creada con éxito.
+    Ahora puedes <a href="{% url 'blog:login' %}">iniciar sesión</a>.
+</p>
+{% endblock %}

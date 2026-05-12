@@ -1,0 +1,50 @@
+{% extends "blog/base.html" %}
+{% block titulo %}{{ articulo.titulo }}{% endblock %}
+{% block contenido %}
+<h1>{{ articulo.titulo }}</h1>
+<p class="fecha">
+    Publicado el {{ articulo.publicado }} por {{ articulo.autor }}
+</p>
+<p class="tags">
+    Etiquetas:
+    {% for tag in articulo.tags.all %}
+    <a href="{% url 'blog:lista_articulos_por_tag' tag.slug %}">{{ tag.name }}</a>
+    {% if not forloop.last %}, {% endif %}
+    {% endfor %}
+</p>
+{{ articulo.cuerpo|linebreaks }}
+
+<hr>
+
+{% with comentarios.count as total %}
+<h2>{{ total }} comentario{{ total|pluralize }}</h2>
+{% endwith %}
+{% for comentario in comentarios %}
+<div class="comentario">
+    <p class="info">
+        Comentario de <strong>{{ comentario.nombre }}</strong>
+        el {{ comentario.creado }}
+    </p>
+    {{ comentario.cuerpo|linebreaks }}
+</div>
+{% empty %}
+<p>No hay comentarios todavía.</p>
+{% endfor %}
+
+<hr>
+
+{% if request.user.is_authenticated %}
+<h3>Añadir nuevo comentario</h3>
+<form action="{% url 'blog:publicar_comentario' articulo.id %}" method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <p><input type="submit" value="Enviar comentario"></p>
+</form>
+{% else %}
+<p>Para poder participar y dejar un comentario, por favor
+    <a href="{% url 'blog:login' %}">inicia sesión</a> o crea una cuenta nueva.
+</p>
+{% endif %}
+
+<p><a href="{% url 'blog:lista_articulos' %}">Volver al listado</a></p>
+{% endblock %}

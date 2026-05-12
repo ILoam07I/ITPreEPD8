@@ -1,0 +1,18 @@
+{% extends "blog/base.html" %}
+{% block titulo %}Búsqueda{% endblock %}
+{% block contenido %}
+{% if query %}
+<h1>Resultados para "{{ query }}"</h1>
+<h3>
+    {% with resultados.count as total %}
+    Encontrado{{ total|pluralize:"s" }} {{ total }} resultado{{ total|pluralize:"s" }}
+    {% endwith %}
+</h3>
+{% for articulo in resultados %}
+<h4><a href="{{ articulo.get_absolute_url }}">{{ articulo.titulo }}</a></h4>
+{{ articulo.cuerpo|truncatewords:20 }}
+{% empty %}
+<p>No se encontraron resultados.</p>
+{% endfor %}
+{% endif %}
+{% endblock %}

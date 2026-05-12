@@ -1,0 +1,27 @@
+{% extends "blog/base.html" %}
+{% block titulo %}Mi Blog - Artículos{% endblock %}
+{% block contenido %}
+<h1>Mis Artículos</h1>
+{% if tag %}
+<h2>Artículos etiquetados con "{{ tag.name }}"</h2>
+{% endif %}
+{% for articulo in articulos %}
+<h2>
+    <a href="{% url 'blog:detalle_articulo' articulo.id %}">
+        {{ articulo.titulo }}
+    </a>
+</h2>
+<p class="fecha">
+    Publicado el {{ articulo.publicado }} por {{ articulo.autor }}
+</p>
+<p class="tags">
+    Etiquetas:
+    {% for tag in articulo.tags.all %}
+    <a href="{% url 'blog:lista_articulos_por_tag' tag.slug %}">{{ tag.name }}</a>
+    {% if not forloop.last %}, {% endif %}
+    {% endfor %}
+</p>
+{{ articulo.cuerpo|truncatewords:30|linebreaks }}
+{% endfor %}
+{% include "blog/paginacion.html" with page=articulos %}
+{% endblock %}

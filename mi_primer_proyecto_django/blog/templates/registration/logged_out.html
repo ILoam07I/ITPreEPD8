@@ -1,0 +1,6 @@
+{% extends "blog/base.html" %}
+{% block titulo %}Sesión cerrada{% endblock %}
+{% block contenido %}
+<h1>Sesión cerrada</h1>
+<p>Sesión cerrada correctamente. Accede de nuevo <a href="{% url 'blog:login' %}">aquí</a>.</p>
+{% endblock %}

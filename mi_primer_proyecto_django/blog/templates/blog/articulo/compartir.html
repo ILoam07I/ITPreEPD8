@@ -1,0 +1,17 @@
+{% extends "blog/base.html" %}
+{% block titulo %}Compartir artículo{% endblock %}
+{% block contenido %}
+{% if enviado %}
+<h1>¡Email enviado con éxito!</h1>
+<p>
+    "{{ articulo.titulo }}" ha sido enviado a tu contacto.
+</p>
+{% else %}
+<h1>Compartir "{{ articulo.titulo }}" por email</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="Enviar email">
+</form>
+{% endif %}
+{% endblock %}

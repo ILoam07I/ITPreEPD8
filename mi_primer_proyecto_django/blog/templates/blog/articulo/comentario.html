@@ -1,0 +1,7 @@
+{% extends "blog/base.html" %}
+{% block titulo %}Comentario añadido{% endblock %}
+{% block contenido %}
+<h1>Tu comentario ha sido añadido</h1>
+<p>Gracias por comentar en <strong>{{ articulo.titulo }}</strong>.</p>
+<p><a href="{{ articulo.get_absolute_url }}">Volver al artículo</a></p>
+{% endblock %}

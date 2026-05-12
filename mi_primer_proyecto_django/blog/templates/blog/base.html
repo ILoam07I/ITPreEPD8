@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+{% load blog_tags %}
+<html>
+
+<head>
+    <title>{% block titulo %}Mi Blog{% endblock %}</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 2rem;
+        }
+    
+        h1,
+        h2 {
+            color: #2c3e50;
+        }
+    
+        .fecha {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+    
+        .paginacion {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    
+        /* Opcional: un pequeño margen para separar la caja del usuario/a del buscador */
+        .usuario-nav {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="sidebar">
+        <h3>Mi Blog</h3>
+        <div class="usuario-nav">
+            {% if request.user.is_authenticated %}
+            <p>Hola, {{ request.user.username }}.</p>
+            <form action="{% url 'blog:logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit">Cerrar Sesión</button>
+            </form>
+            {% else %}
+            <p><a href="{% url 'blog:login' %}">Iniciar Sesión</a></p>
+            {% endif %}
+        </div>
+        <form action="{% url 'blog:buscar_articulo' %}" method="get">
+            <input type="text" name="q" placeholder="Buscar...">
+            <button type="submit">Buscar</button>
+        </form>
+        <p>Total artículos publicados: {% total_articulos %}</p>
+        <h3>Últimos cuatro artículos</h3>
+        {% mostrar_ultimos_articulos 4 %}
+    </div>
+    <div id="content">
+        {% block contenido %}
+        {% endblock %}
+    </div>
+</body>
+
+</html>

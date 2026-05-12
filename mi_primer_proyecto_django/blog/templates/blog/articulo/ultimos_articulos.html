@@ -1,0 +1,7 @@
+<ul>
+    {% for articulo in ultimos_articulos %}
+    <li>
+        <a href="{{ articulo.get_absolute_url }}">{{ articulo.titulo }}</a>
+    </li>
+    {% endfor %}
+</ul>
